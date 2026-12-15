@@ -1,3 +1,4 @@
+# empleado
 class Empleado:
     def __init__(self, nombre, salario, cargo):
         self.nombre = nombre
