@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Usuario / Sistema Principal" as Usuario
+actor "Almacenamiento (empleados.txt)" as Archivo
+actor "Canales de Notificación" as Canales
+
+rectangle "SistemaEmpleados (src/componente.py)" {
+  usecase "Registrar empleado" as UC1
+  usecase "Persistir registro" as UC2
+  usecase "Mostrar reportes salariales" as UC3
+  usecase "Calcular salario total\n(con bonificación)" as UC4
+  usecase "Notificar empleado" as UC5
+  usecase "Cambiar estrategia de notificación" as UC6
+}
+
+Usuario --> UC1
+Usuario --> UC3
+Usuario --> UC5
+Usuario --> UC6
+
+UC1 ..> UC2 : <<include>>
+UC3 ..> UC4 : <<include>>
+
+UC2 --> Archivo
+UC5 --> Canales
+@enduml
