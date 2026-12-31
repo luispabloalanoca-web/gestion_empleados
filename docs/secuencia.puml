@@ -1,0 +1,14 @@
+@startuml
+actor Sistema
+participant "CalculadoraSalario" as Calc
+participant "RepositorioArchivoTexto" as Repo
+participant "GeneradorReportes" as Rep
+participant "Notificador" as Notif
+
+Sistema -> Calc : calcular(empleado)
+Calc --> Sistema : salario_total
+Sistema -> Repo : guardar(empleado, "empleados.txt")
+Sistema -> Rep : generar(empleado)
+Rep --> Sistema : reporte
+Sistema -> Notif : enviar(empleado, mensaje)
+@enduml

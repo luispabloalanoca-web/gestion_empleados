@@ -1,0 +1,98 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Empleado {
+  +nombre: str
+  +salario: float
+  +cargo: str
+}
+
+interface EstrategiaSalario {
+  +calcular(empleado: Empleado): float
+}
+
+class CalculadoraSalario {
+  -estrategia: EstrategiaSalario
+  +calcular(empleado: Empleado): float
+}
+
+interface RepositorioEmpleados {
+  +guardar(empleado: Empleado, ruta_archivo: str): void
+}
+
+class RepositorioArchivoTexto {
+  +guardar(empleado: Empleado, ruta_archivo: str): void
+}
+
+interface EstrategiaNotificacion {
+  +enviar(empleado: Empleado, mensaje: str): void
+}
+
+class Notificador {
+  -estrategia: EstrategiaNotificacion
+  +enviar(empleado: Empleado, mensaje: str): void
+}
+
+class GeneradorReportes {
+  -calculadora: CalculadoraSalario
+  +generar(empleado: Empleado): str
+}
+
+EstrategiaSalario <|.. CalculadoraSalario
+RepositorioEmpleados <|.. RepositorioArchivoTexto
+EstrategiaNotificacion <|.. Notificador
+CalculadoraSalario --> EstrategiaSalario
+Notificador --> EstrategiaNotificacion
+GeneradorReportes --> CalculadoraSalario
+@enduml
+
+
+
+cat <<'EOF' > docs/clases.puml
+@startuml
+skinparam classAttributeIconSize 0
+
+class Empleado {
+  +nombre: str
+  +salario: float
+  +cargo: str
+}
+
+interface EstrategiaSalario {
+  +calcular(empleado: Empleado): float
+}
+
+class CalculadoraSalario {
+  -estrategia: EstrategiaSalario
+  +calcular(empleado: Empleado): float
+}
+
+interface RepositorioEmpleados {
+  +guardar(empleado: Empleado, ruta_archivo: str): void
+}
+
+class RepositorioArchivoTexto {
+  +guardar(empleado: Empleado, ruta_archivo: str): void
+}
+
+interface EstrategiaNotificacion {
+  +enviar(empleado: Empleado, mensaje: str): void
+}
+
+class Notificador {
+  -estrategia: EstrategiaNotificacion
+  +enviar(empleado: Empleado, mensaje: str): void
+}
+
+class GeneradorReportes {
+  -calculadora: CalculadoraSalario
+  +generar(empleado: Empleado): str
+}
+
+EstrategiaSalario <|.. CalculadoraSalario
+RepositorioEmpleados <|.. RepositorioArchivoTexto
+EstrategiaNotificacion <|.. Notificador
+CalculadoraSalario --> EstrategiaSalario
+Notificador --> EstrategiaNotificacion
+GeneradorReportes --> CalculadoraSalario
+@enduml
